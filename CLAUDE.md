@@ -12,7 +12,13 @@ de Dados. O site serve principalmente para dar à empresa um endereço profissio
 
 - Cloudflare Workers com arquivos estáticos: Worker **`oneway`** (o `name` do `wrangler.jsonc` precisa ser igual), ligado ao
   repositório. **Cada push na `main` publica sozinho** (branch de produção trocada para `main` em 28/12/2026).
-- Endereço atual: `https://oneway.markvpm.workers.dev`.
+- Endereço: `https://onewayconsultoria.com.br`, no ar desde 28/12/2026 (o `www` redireciona com 301 para ele).
+  `https://oneway.markvpm.workers.dev` continua respondendo com o mesmo site.
+- DNS no Cloudflare, plano Free (`matias` e `rafe.ns.cloudflare.com`); registro no Registro.br, vence em 28/12/2027. O DNSSEC
+  está desligado: para ligar, ativar primeiro no Cloudflare e só depois cadastrar o DS no Registro.br, senão o domínio sai do ar.
+- Na zona do Cloudflare: *Always Use HTTPS* ligado e *Real user monitoring* (Web Analytics) desligado, porque injeta um script de
+  fora nas páginas. A CSP bloqueia, mas ele contraria a frase "não carrega nada de outros endereços" de `seguranca.html`.
+- O domínio não recebe nem envia e-mail (MX nulo, SPF `-all`): trocar esses registros antes de criar um endereço.
 - Se um push não publicar, conferir no GitHub, em *Settings › Applications › Cloudflare Workers and Pages*, se o repositório
   `oneway` está na lista de acesso. Sem ele, o painel mostra "disconnected from your Git account" (aconteceu em 12/2026).
 - A sessão do Claude na nuvem **não alcança** `dash.cloudflare.com`, `api.cloudflare.com` nem `*.workers.dev`: não dá
@@ -80,9 +86,6 @@ Só HTML e CSS, **sem JavaScript e sem build**, tudo em `public/`. Refeito como 
 
 ## Pendências
 
-1. **Domínio `onewayconsultoria.com.br`** (escolhido e registrado em 28/12/2026). O site já traz `canonical`, `og:url`,
-   `og:image`, `robots.txt` e `sitemap.xml` com ele. Falta o responsável apontar o DNS para o Cloudflare e ligar o domínio ao
-   Worker `oneway`: passos no `README.md`.
-2. E-mail de contato: o responsável escolhe o endereço.
-3. CNPJ e equipe, se o responsável enviar.
-4. "10 anos" está em `index.html` (abertura, descrição e "A empresa"): atualizar a cada ano.
+1. E-mail de contato: o responsável escolhe o endereço.
+2. CNPJ e equipe, se o responsável enviar.
+3. "10 anos" está em `index.html` (abertura, descrição e "A empresa"): atualizar a cada ano.

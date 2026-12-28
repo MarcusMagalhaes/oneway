@@ -40,14 +40,14 @@ python -m http.server 8000 --directory public
 1. Cloudflare › Workers & Pages › Create › Import a repository › `MarcusMagalhaes/oneway`.
 2. Build command: vazio. Deploy command: `npx wrangler deploy`. Production branch: `main`. O nome do Worker (`oneway`) precisa
    ser igual ao `name` do `wrangler.jsonc`.
-3. Domínio `onewayconsultoria.com.br` (registrado em 28/12/2026):
-   - no Cloudflare, *Add a domain* › `onewayconsultoria.com.br` › plano Free, e copiar os dois servidores de nome;
-   - no registro.br, no domínio, *Alterar servidores DNS* e colar os dois;
-   - quando o Cloudflare marcar o domínio como ativo, no Worker `oneway`, *Settings › Domains & Routes › Add › Custom
-     domain*, incluir `onewayconsultoria.com.br` e `www.onewayconsultoria.com.br`;
-   - em *Rules › Redirect Rules*, redirecionar o `www` para o endereço sem `www`.
+3. Domínio `onewayconsultoria.com.br` (no ar desde 28/12/2026). Se precisar refazer:
+   - no Cloudflare, *Add a domain* › plano Free, e copiar os dois servidores de nome;
+   - no Registro.br, tirar o DNSSEC antigo e, em *Alterar servidores DNS*, colar os dois;
+   - no Worker `oneway`, *Settings › Domains & Routes › Add › Custom domain*, incluir o domínio com e sem `www`;
+   - em *Rules › Redirect Rules*, redirecionar o `www` para o endereço sem `www`;
+   - em *SSL/TLS › Edge Certificates*, ligar *Always Use HTTPS*; em *Speed › Real user monitoring*, desligar a medição.
 
-Cada push na `main` publica em `https://oneway.markvpm.workers.dev`.
+Cada push na `main` publica em `https://onewayconsultoria.com.br` e em `https://oneway.markvpm.workers.dev`.
 
 ## Atualizar as telas dos produtos
 
@@ -56,7 +56,6 @@ dados fictícios; nunca de cliente.
 
 ## Pendências
 
-- **Domínio**: concluir os passos de *Publicar* acima.
 - **E-mail de contato**: o site só tem WhatsApp. Se o responsável escolher um e-mail (de preferência do domínio), incluir no
   Contato, no rodapé e na privacidade.
 - **CNPJ e equipe**: acrescentar quando o responsável informar.
