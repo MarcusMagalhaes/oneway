@@ -55,7 +55,8 @@ Só HTML e CSS, **sem JavaScript e sem build**, tudo em `public/`. Refeito como 
 - **Clientes: só os autorizados pelo responsável em 28/12/2026**, com estes nomes:
   - AgroAves Distribuidora (distribuição e vendas por rota);
   - Metanoia Radical Leste de Minas (inscrições e estoque por QR);
-  - Terceira Igreja Batista no Bethânia, de Ipatinga/MG (usa o Luminway). O logo não está nos repositórios.
+  - Terceira Igreja Batista no Bethânia, de Ipatinga/MG (usa o Luminway). Logo enviado pelo
+    responsável em 28/12/2026: original em `docs/marca/clientes/tibb-original.png`, no site `img/clientes/tibb.webp`.
   Os projetos de indústria (leitor de crachá NFC e viagens corporativas) continuam **sem nome**. Este repositório é público:
   não escrever aqui o nome de cliente não autorizado.
 - Contato: só o WhatsApp comercial (31) 98869-5820, informado pelo responsável em 28/12/2026. E-mail: perguntar qual usar antes
@@ -77,5 +78,5 @@ Só HTML e CSS, **sem JavaScript e sem build**, tudo em `public/`. Refeito como 
    `og:image`, `robots.txt` e `sitemap.xml` com ele. Falta o responsável apontar o DNS para o Cloudflare e ligar o domínio ao
    Worker `oneway`: passos no `README.md`.
 2. E-mail de contato: o responsável escolhe o endereço.
-3. Logo da Terceira Igreja Batista no Bethânia, CNPJ e equipe, se o responsável enviar.
+3. CNPJ e equipe, se o responsável enviar.
 4. "10 anos" está em `index.html` (abertura, descrição e "A empresa"): atualizar a cada ano.
