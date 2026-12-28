@@ -5,14 +5,16 @@ empresas (sistemas, soluções, tecnologia e consultoria). O responsável é lí
 de Dados. O site serve principalmente para dar à empresa um endereço profissional.
 
 - Idioma: código, comentários, commits e respostas em **português**.
-- Repositório: `MarcusMagalhaes/oneway`. Branch de trabalho: `claude/trusting-sagan-c0iy04`, mantida igual à `main`.
+- Repositório: `MarcusMagalhaes/oneway`. Publica pela `main`. A branch padrão no GitHub ainda é a antiga
+  `claude/trusting-sagan-c0iy04`.
 
 ## Publicação
 
-- Cloudflare Workers com arquivos estáticos: Worker **`oneway-site`**, ligado ao repositório pelo painel do Cloudflare
-  (importação do Git). **Cada push na `main` publica sozinho.**
-- Endereço atual: `https://oneway-site.<conta>.workers.dev`, provavelmente `https://oneway-site.markvpm.workers.dev`.
-  O responsável informou "oneway-site.workers.dev", mas falta o nome da conta.
+- Cloudflare Workers com arquivos estáticos: Worker **`oneway`** (o `name` do `wrangler.jsonc` precisa ser igual), ligado ao
+  repositório. **Cada push na `main` publica sozinho** (branch de produção trocada para `main` em 28/12/2026).
+- Endereço atual: `https://oneway.markvpm.workers.dev`.
+- Se um push não publicar, conferir no GitHub, em *Settings › Applications › Cloudflare Workers and Pages*, se o repositório
+  `oneway` está na lista de acesso. Sem ele, o painel mostra "disconnected from your Git account" (aconteceu em 12/2026).
 - A sessão do Claude na nuvem **não alcança** `dash.cloudflare.com`, `api.cloudflare.com` nem `*.workers.dev`: não dá
   para publicar com `wrangler` nem conferir o site no ar daqui. O responsável **recusou** passar um token do Cloudflare:
   não pedir de novo sem que ele peça.
@@ -73,7 +75,7 @@ Só HTML e CSS, **sem JavaScript e sem build**, tudo em `public/`. Refeito como 
 
 1. **Domínio `onewayconsultoria.com.br`** (escolhido e registrado em 28/12/2026). O site já traz `canonical`, `og:url`,
    `og:image`, `robots.txt` e `sitemap.xml` com ele. Falta o responsável apontar o DNS para o Cloudflare e ligar o domínio ao
-   Worker `oneway-site`: passos no `README.md`.
+   Worker `oneway`: passos no `README.md`.
 2. E-mail de contato: o responsável escolhe o endereço.
 3. Logo da Terceira Igreja Batista no Bethânia, CNPJ e equipe, se o responsável enviar.
 4. "10 anos" está em `index.html` (abertura, descrição e "A empresa"): atualizar a cada ano.

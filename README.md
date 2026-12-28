@@ -38,15 +38,16 @@ python -m http.server 8000 --directory public
 ## Publicar (Cloudflare Workers)
 
 1. Cloudflare › Workers & Pages › Create › Import a repository › `MarcusMagalhaes/oneway`.
-2. Build command: vazio. Deploy command: `npx wrangler deploy`.
+2. Build command: vazio. Deploy command: `npx wrangler deploy`. Production branch: `main`. O nome do Worker (`oneway`) precisa
+   ser igual ao `name` do `wrangler.jsonc`.
 3. Domínio `onewayconsultoria.com.br` (registrado em 28/12/2026):
    - no Cloudflare, *Add a domain* › `onewayconsultoria.com.br` › plano Free, e copiar os dois servidores de nome;
    - no registro.br, no domínio, *Alterar servidores DNS* e colar os dois;
-   - quando o Cloudflare marcar o domínio como ativo, no Worker `oneway-site`, *Settings › Domains & Routes › Add › Custom
+   - quando o Cloudflare marcar o domínio como ativo, no Worker `oneway`, *Settings › Domains & Routes › Add › Custom
      domain*, incluir `onewayconsultoria.com.br` e `www.onewayconsultoria.com.br`;
    - em *Rules › Redirect Rules*, redirecionar o `www` para o endereço sem `www`.
 
-Cada push na `main` publica.
+Cada push na `main` publica em `https://oneway.markvpm.workers.dev`.
 
 ## Atualizar as telas dos produtos
 
