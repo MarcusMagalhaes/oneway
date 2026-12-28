@@ -56,8 +56,6 @@ dados fictícios; nunca de cliente.
 
 ## Pendências
 
-- **E-mail de contato**: o site só tem WhatsApp. Se o responsável escolher um e-mail (de preferência do domínio), incluir no
-  Contato, no rodapé e na privacidade.
 - **CNPJ e equipe**: acrescentar quando o responsável informar.
 - **Tempo de mercado**: "10 anos" está em `index.html` (abertura, descrição e "A empresa"). Atualizar a cada ano.
 - **Clientes**: nome e logo só com autorização. Autorizados: AgroAves Distribuidora, Metanoia Radical Leste de Minas e

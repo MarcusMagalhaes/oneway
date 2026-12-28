@@ -18,7 +18,11 @@ de Dados. O site serve principalmente para dar à empresa um endereço profissio
   está desligado: para ligar, ativar primeiro no Cloudflare e só depois cadastrar o DS no Registro.br, senão o domínio sai do ar.
 - Na zona do Cloudflare: *Always Use HTTPS* ligado e *Real user monitoring* (Web Analytics) desligado, porque injeta um script de
   fora nas páginas. A CSP bloqueia, mas ele contraria a frase "não carrega nada de outros endereços" de `seguranca.html`.
-- O domínio não recebe nem envia e-mail (MX nulo, SPF `-all`): trocar esses registros antes de criar um endereço.
+- E-mail: `contato@onewayconsultoria.com.br` só **recebe**, pelo *Email Routing* do Cloudflare, que encaminha para a caixa do
+  responsável (não escrever aqui qual é). MX, SPF e DKIM são do Cloudflare. O DMARC é `p=reject`: para enviar com o domínio, contratar
+  um serviço de envio e acrescentar o SPF e o DKIM dele antes, senão as mensagens são recusadas.
+- Endereço de e-mail no HTML vai entre `<!--email_off-->` e `<!--/email_off-->`. Sem isso o Cloudflare o troca por
+  "[email protected]", que só volta com script, e a CSP bloqueia scripts.
 - Se um push não publicar, conferir no GitHub, em *Settings › Applications › Cloudflare Workers and Pages*, se o repositório
   `oneway` está na lista de acesso. Sem ele, o painel mostra "disconnected from your Git account" (aconteceu em 12/2026).
 - A sessão do Claude na nuvem **não alcança** `dash.cloudflare.com`, `api.cloudflare.com` nem `*.workers.dev`: não dá
@@ -44,7 +48,7 @@ Só HTML e CSS, **sem JavaScript e sem build**, tudo em `public/`. Refeito como 
   celular), que o HTML oferece por `srcset`/`sizes`: tela nova no HTML leva as duas.
 - Dados estruturados (`application/ld+json`) em todas as páginas: a empresa (`#empresa`) e o site (`#site`) no `index.html`;
   nas internas, a página com o caminho Início › página. Página nova leva o seu bloco. A CSP não bloqueia esse bloco.
-- `/.well-known/security.txt` (RFC 9116), com o WhatsApp como contato: **renovar o `Expires` antes de 28/12/2027**.
+- `/.well-known/security.txt` (RFC 9116), com o e-mail e o WhatsApp como contato: **renovar o `Expires` antes de 28/12/2027**.
 - Lighthouse em 28/12/2026 (servidor local, sem compressão): 98–100 em desempenho e 100 em acessibilidade, boas práticas e SEO,
   nas quatro páginas, no celular e no computador.
 - `wrangler.jsonc`: `assets.directory = ./public`, `not_found_handling = 404-page`.
@@ -71,8 +75,9 @@ Só HTML e CSS, **sem JavaScript e sem build**, tudo em `public/`. Refeito como 
     responsável em 28/12/2026: original em `docs/marca/clientes/tibb-original.png`, no site `img/clientes/tibb.webp`.
   Os projetos de indústria (leitor de crachá NFC e viagens corporativas) continuam **sem nome**. Este repositório é público:
   não escrever aqui o nome de cliente não autorizado.
-- Contato: só o WhatsApp comercial (31) 98869-5820, informado pelo responsável em 28/12/2026. E-mail: perguntar qual usar antes
-  de pôr no site.
+- Contato: WhatsApp comercial (31) 98869-5820 e `contato@onewayconsultoria.com.br`, os dois definidos pelo responsável em
+  28/12/2026. Aparecem no Contato e no rodapé das quatro páginas, na privacidade de `seguranca.html`, nos dados estruturados do
+  `index.html` e no `security.txt`.
 - Tempo de mercado: 10 anos, informado em 28/12/2026.
 - Não usar telefone encontrado nos repositórios: são dados de teste.
 - PedeMais aparece como "Em fase de testes" (`docs/APRESENTACAO.md` do PedeMais). Tirar o aviso quando entrar em produção.
@@ -86,6 +91,5 @@ Só HTML e CSS, **sem JavaScript e sem build**, tudo em `public/`. Refeito como 
 
 ## Pendências
 
-1. E-mail de contato: o responsável escolhe o endereço.
-2. CNPJ e equipe, se o responsável enviar.
-3. "10 anos" está em `index.html` (abertura, descrição e "A empresa"): atualizar a cada ano.
+1. CNPJ e equipe, se o responsável enviar.
+2. "10 anos" está em `index.html` (abertura, descrição e "A empresa"): atualizar a cada ano.
