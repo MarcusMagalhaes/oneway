@@ -21,6 +21,8 @@ de Dados. O site serve principalmente para dar à empresa um endereço profissio
 - E-mail: `contato@onewayconsultoria.com.br` só **recebe**, pelo *Email Routing* do Cloudflare, que encaminha para a caixa do
   responsável (não escrever aqui qual é). MX, SPF e DKIM são do Cloudflare. O DMARC é `p=reject`: para enviar com o domínio, contratar
   um serviço de envio e acrescentar o SPF e o DKIM dele antes, senão as mensagens são recusadas.
+- Google Search Console: domínio verificado em 28/12/2026 na conta Google da One Way, com o `sitemap.xml` enviado (4 páginas). Não
+  apagar o TXT `google-site-verification` do DNS, senão a verificação cai. Página nova entra no `sitemap.xml`.
 - Endereço de e-mail no HTML vai entre `<!--email_off-->` e `<!--/email_off-->`. Sem isso o Cloudflare o troca por
   "[email protected]", que só volta com script, e a CSP bloqueia scripts.
 - Se um push não publicar, conferir no GitHub, em *Settings › Applications › Cloudflare Workers and Pages*, se o repositório
