@@ -1,0 +1,6 @@
+# One Way - contato para avisar falhas de segurança (RFC 9116)
+Contact: https://wa.me/5531988695820
+Expires: 2027-12-28T00:00:00.000Z
+Preferred-Languages: pt-BR, en
+Canonical: https://onewayconsultoria.com.br/.well-known/security.txt
+Policy: https://onewayconsultoria.com.br/seguranca

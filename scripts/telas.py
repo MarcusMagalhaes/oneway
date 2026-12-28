@@ -51,6 +51,9 @@ def aparar(img: Image.Image) -> Image.Image:
     return img.crop(caixa)
 
 
+MENOR_LARGA, MENOR_CEL = 640, 240
+
+
 def main() -> None:
     origem = Path(sys.argv[1])
     (IMG / "produtos").mkdir(parents=True, exist_ok=True)
@@ -79,6 +82,11 @@ def main() -> None:
         if img.width > largura:
             img = img.resize((largura, round(img.height * largura / img.width)), Image.LANCZOS)
         img.save(IMG / f"telas/{nome}.webp", quality=80, method=6)
+        # versão menor para o celular (srcset no HTML): 640 px nas telas largas, 240 px nas de celular
+        menor = MENOR_LARGA if img.width >= 1000 else MENOR_CEL
+        if img.width > menor:
+            img.resize((menor, round(img.height * menor / img.width)), Image.LANCZOS).save(
+                IMG / f"telas/{nome}-{menor}.webp", quality=80, method=6)
     for f in sorted(IMG.rglob("*.webp")):
         print(f.relative_to(RAIZ).as_posix(), Image.open(f).size, f.stat().st_size // 1024, "KB")
 

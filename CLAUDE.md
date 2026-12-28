@@ -34,7 +34,13 @@ Só HTML e CSS, **sem JavaScript e sem build**, tudo em `public/`. Refeito como 
   fora (a Montserrat é servida de `public/fonts`). A CSP **bloqueia `style="…"`** no HTML. Serviço externo novo precisa entrar
   na CSP.
 - `img/telas` e `img/produtos` saem de `python scripts/telas.py <pasta com os repositórios>`: telas das apresentações públicas
-  dos produtos, com empresas modelo.
+  dos produtos, com empresas modelo. O script grava também a versão menor de cada tela (`-640` nas largas, `-240` nas de
+  celular), que o HTML oferece por `srcset`/`sizes`: tela nova no HTML leva as duas.
+- Dados estruturados (`application/ld+json`) em todas as páginas: a empresa (`#empresa`) e o site (`#site`) no `index.html`;
+  nas internas, a página com o caminho Início › página. Página nova leva o seu bloco. A CSP não bloqueia esse bloco.
+- `/.well-known/security.txt` (RFC 9116), com o WhatsApp como contato: **renovar o `Expires` antes de 28/12/2027**.
+- Lighthouse em 28/12/2026 (servidor local, sem compressão): 98–100 em desempenho e 100 em acessibilidade, boas práticas e SEO,
+  nas quatro páginas, no celular e no computador.
 - `wrangler.jsonc`: `assets.directory = ./public`, `not_found_handling = 404-page`.
 
 ## Identidade

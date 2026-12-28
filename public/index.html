@@ -24,11 +24,25 @@
   {
     "@context": "https://schema.org",
     "@type": "Organization",
+    "@id": "https://onewayconsultoria.com.br/#empresa",
     "name": "One Way",
     "url": "https://onewayconsultoria.com.br/",
     "logo": "https://onewayconsultoria.com.br/icon-512.png",
     "slogan": "O seu caminho à solução",
     "contactPoint": { "@type": "ContactPoint", "contactType": "sales", "telephone": "+55-31-98869-5820", "availableLanguage": "pt-BR" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://onewayconsultoria.com.br/#site",
+    "name": "One Way",
+    "url": "https://onewayconsultoria.com.br/",
+    "inLanguage": "pt-BR",
+    "publisher": {
+      "@id": "https://onewayconsultoria.com.br/#empresa"
+    }
   }
   </script>
 </head>
@@ -82,9 +96,9 @@
       </div>
       <div>
         <div class="vitrine">
-          <img class="pc" src="img/telas/finanway-painel.webp" width="1280" height="768" alt="Painel do Finanway com saldos, contas a pagar e a receber e gráfico dos últimos 12 meses" fetchpriority="high">
-          <img class="cel a" src="img/telas/habitway-cel.webp" width="460" height="995" alt="Dia do corretor no HabitWay, pelo celular">
-          <img class="cel b" src="img/telas/luminway-cel.webp" width="460" height="895" alt="Início do membro no Luminway, pelo celular">
+          <img class="pc" srcset="img/telas/finanway-painel-640.webp 640w, img/telas/finanway-painel.webp 1280w" sizes="(max-width: 900px) 86vw, 590px" src="img/telas/finanway-painel.webp" width="1280" height="768" alt="Painel do Finanway com saldos, contas a pagar e a receber e gráfico dos últimos 12 meses" fetchpriority="high">
+          <img class="cel a" srcset="img/telas/habitway-cel-240.webp 240w, img/telas/habitway-cel.webp 460w" sizes="(max-width: 900px) 22vw, 150px" src="img/telas/habitway-cel.webp" width="460" height="995" alt="Dia do corretor no HabitWay, pelo celular">
+          <img class="cel b" srcset="img/telas/luminway-cel-240.webp 240w, img/telas/luminway-cel.webp 460w" sizes="(max-width: 900px) 22vw, 150px" src="img/telas/luminway-cel.webp" width="460" height="895" alt="Início do membro no Luminway, pelo celular">
         </div>
         <p class="nota">Finanway no computador, HabitWay e Luminway no celular. Dados fictícios.</p>
       </div>
@@ -133,7 +147,7 @@
             <p>Contas a pagar e a receber, conciliação do extrato, fluxo de caixa, DRE e o mês fechado com o parecer do contador.</p>
             <div class="links"><a href="solucoes.html#finanway">O que o Finanway faz</a><a href="https://finanway.com.br/#/conheca" rel="noopener">finanway.com.br</a></div>
           </div>
-          <div class="janela"><img src="img/telas/finanway-fluxo.webp" width="1000" height="723" alt="Fluxo de caixa realizado e previsto no Finanway" loading="lazy"></div>
+          <div class="janela"><img srcset="img/telas/finanway-fluxo-640.webp 640w, img/telas/finanway-fluxo.webp 1000w" sizes="(max-width: 900px) 100vw, 590px" src="img/telas/finanway-fluxo.webp" width="1000" height="723" alt="Fluxo de caixa realizado e previsto no Finanway" loading="lazy"></div>
         </li>
         <li>
           <div>
@@ -142,7 +156,7 @@
               do proprietário e do inquilino.</p>
             <div class="links"><a href="solucoes.html#habitway">O que o HabitWay faz</a><a href="https://habitway.com.br/#/conheca" rel="noopener">habitway.com.br</a></div>
           </div>
-          <div class="janela"><img src="img/telas/habitway-funil.webp" width="1000" height="719" alt="Funil de negócios do HabitWay, do novo lead ao aluguel fechado" loading="lazy"></div>
+          <div class="janela"><img srcset="img/telas/habitway-funil-640.webp 640w, img/telas/habitway-funil.webp 1000w" sizes="(max-width: 900px) 100vw, 590px" src="img/telas/habitway-funil.webp" width="1000" height="719" alt="Funil de negócios do HabitWay, do novo lead ao aluguel fechado" loading="lazy"></div>
         </li>
         <li>
           <div>
@@ -151,7 +165,7 @@
               as telas da sua função.</p>
             <div class="links"><a href="solucoes.html#luminway">O que o Luminway faz</a><a href="https://luminway.com.br/sistema-para-igrejas" rel="noopener">luminway.com.br</a></div>
           </div>
-          <div class="janela alta"><img src="img/telas/luminway-escalas.webp" width="1100" height="443" alt="Montagem da escala de voluntários no Luminway, com quem confirmou e quem não pode" loading="lazy"></div>
+          <div class="janela alta"><img srcset="img/telas/luminway-escalas-640.webp 640w, img/telas/luminway-escalas.webp 1100w" sizes="(max-width: 900px) 135vw, 780px" src="img/telas/luminway-escalas.webp" width="1100" height="443" alt="Montagem da escala de voluntários no Luminway, com quem confirmou e quem não pode" loading="lazy"></div>
         </li>
         <li>
           <div>
@@ -161,7 +175,7 @@
             <span class="estado">Em fase de testes</span>
             <div class="links"><a href="solucoes.html#pedemais">O que o PedeMais faz</a></div>
           </div>
-          <div class="janela"><img src="img/telas/pedemais-mapa.webp" width="1280" height="800" alt="Mapa do PedeMais com as entregas em andamento" loading="lazy"></div>
+          <div class="janela"><img srcset="img/telas/pedemais-mapa-640.webp 640w, img/telas/pedemais-mapa.webp 1280w" sizes="(max-width: 900px) 100vw, 590px" src="img/telas/pedemais-mapa.webp" width="1280" height="800" alt="Mapa do PedeMais com as entregas em andamento" loading="lazy"></div>
         </li>
       </ul>
     </div>
