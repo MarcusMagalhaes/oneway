@@ -6,7 +6,6 @@ de Dados. O site serve principalmente para dar à empresa um endereço profissio
 
 - Idioma: código, comentários, commits e respostas em **português**.
 - Repositório: `MarcusMagalhaes/oneway`. Branch de trabalho: `claude/trusting-sagan-c0iy04`, mantida igual à `main`.
-- Último commit (28/12/2026): `888f73e` "wrangler como dependência e script de deploy", na `main` e na branch.
 
 ## Publicação
 
@@ -22,37 +21,27 @@ de Dados. O site serve principalmente para dar à empresa um endereço profissio
 
 ## Estrutura
 
-Só HTML e CSS, **sem JavaScript e sem build**, tudo em `public/`.
+Só HTML e CSS, **sem JavaScript e sem build**, tudo em `public/`. Refeito como site corporativo em 28/12/2026 (quatro páginas).
 
-- `public/index.html`: página única. As seções, em ordem:
-  1. Cabeçalho branco com símbolo + nome e o menu (Abordagem, Serviços, Soluções, Projetos e o botão "Fale conosco").
-  2. Abertura: "O seu caminho à solução" e "Soluções práticas para o dia a dia da sua empresa.".
-  3. Faixa dos pilares: Sistemas, Soluções, Tecnologia, Consultoria.
-  4. Abordagem: Específica, Prática, Segura, Sem atrito.
-  5. Serviços: 6 cartões.
-  6. Como trabalhamos: Entender, Desenhar, Entregar em etapas, Migrar, Acompanhar.
-  7. Soluções One Way: Finanway, Luminway (link para https://luminway.com.br/sistema-para-igrejas), PedeMais, AIWay.
-  8. Projetos.
-  9. Tecnologia.
-  10. Contato: e-mail por `mailto:`.
-  11. Rodapé: "Tecnologia que transforma. Soluções que conectam."
-- `public/css/style.css`: tema claro no cabeçalho, na abertura e no rodapé; seções escuras no meio. Quebras em 960 px e
-  720 px. Caminhos **relativos** no `index.html`; o `404.html` usa caminhos absolutos (`/css/…`).
-- `public/_headers`: CSP em bloqueio. A CSP vale `default-src 'self'`, `script-src 'none'` e `form-action 'none'`, e
-  libera só fontes do Google. Também manda HSTS, nosniff e `X-Frame-Options DENY`. Serviço externo novo precisa entrar
+- `index.html` (início), `solucoes.html`, `sob-medida.html`, `seguranca.html` e `404.html`. Links relativos com `.html`, para
+  abrir também direto do disco. Cabeçalho, rodapé e Contato são **repetidos nas quatro páginas**: mudar em todas.
+- `css/style.css`: campos laranja (abertura e Contato), branco, cinza e grafite. Quebras em 900 px, 760 px e 480 px. Menu do
+  celular em `<details class="gaveta">`, sem script.
+- Desenho da abertura: SVG com as faixas da esfera da logo e os pixels, repetido no topo das páginas internas (`.curvas`).
+- `public/_headers`: CSP em bloqueio, `default-src 'self'`, `script-src 'none'`, `form-action 'none'`, sem nenhum endereço de
+  fora (a Montserrat é servida de `public/fonts`). A CSP **bloqueia `style="…"`** no HTML. Serviço externo novo precisa entrar
   na CSP.
-- `public/robots.txt`, `public/404.html`, `favicon.png`, `apple-touch-icon.png`, `icon-512.png`.
-- `public/img/`: `oneway-simbolo.png`, `oneway-nome.png`, `oneway-logo.png`, `og-oneway.jpg` (1200 × 630).
+- `img/telas` e `img/produtos` saem de `python scripts/telas.py <pasta com os repositórios>`: telas das apresentações públicas
+  dos produtos, com empresas modelo.
 - `wrangler.jsonc`: `assets.directory = ./public`, `not_found_handling = 404-page`.
-- `package.json`: scripts `dev`/`deploy` com `wrangler` (devDependency `^4.164.0`).
-- `README.md`: estrutura, como rodar, como publicar e as pendências.
 
 ## Identidade
 
 - Arte oficial em `docs/marca/oneway-logo-original.jpg`: fundo branco, com o slogan e os pilares.
 - Cores:
   - grafite `#2E3338`, `#181B1F` e `#2F3439`;
-  - laranja `#EE7A1E` (versão escura `#C9631A`);
+  - laranja `#EE7A1E`, sempre com texto grafite `#1B1F23` por cima (branco não passa no contraste);
+  - laranja de texto e link sobre branco: `#A84E0E`;
   - cinza metálico `#6A7077`;
   - fundo claro `#F4F5F6`.
 - Fonte: Montserrat.
@@ -61,31 +50,30 @@ Só HTML e CSS, **sem JavaScript e sem build**, tudo em `public/`.
 
 ## Regras de conteúdo
 
-- **Nomes de clientes não aparecem no site.** Projetos de clientes são descritos só pelo segmento:
-  - distribuição e vendas por rota;
-  - indústria (leitor de crachá NFC);
-  - eventos (inscrições e estoque por QR);
-  - indústria (viagens corporativas).
-  Só citar um nome com autorização do responsável.
+- **Clientes: só os autorizados pelo responsável em 28/12/2026**, com estes nomes:
+  - AgroAves Distribuidora (distribuição e vendas por rota);
+  - Metanoia Radical Leste de Minas (inscrições e estoque por QR);
+  - Terceira Igreja Batista no Bethânia, de Ipatinga/MG (usa o Luminway). O logo não está nos repositórios.
+  Os projetos de indústria (leitor de crachá NFC e viagens corporativas) continuam **sem nome**. Este repositório é público:
+  não escrever aqui o nome de cliente não autorizado.
+- Contato: só o WhatsApp comercial (31) 98869-5820, informado pelo responsável em 28/12/2026. E-mail: perguntar qual usar antes
+  de pôr no site.
+- Tempo de mercado: 10 anos, informado em 28/12/2026.
 - Não usar telefone encontrado nos repositórios: são dados de teste.
+- PedeMais aparece como "Em fase de testes" (`docs/APRESENTACAO.md` do PedeMais). Tirar o aviso quando entrar em produção.
+- Bancos: manter a frase "cada conta é testada antes de entrar em uso". Antes de prometer mais, conferir o README do
+  `oneway-bancos`.
+- Prazos e regras do quadro de `seguranca.html` vêm da página de segurança de cada produto: mudou lá, mudar aqui.
+- Não inventar número de clientes, depoimento nem CNPJ.
 - Uma prévia para validação foi publicada como artefato privado do Claude:
-  https://claude.ai/artifact/HF2EZznYDZ1etX4dyuQh9Z
+  https://claude.ai/artifact/HF2EZznYDZ1etX4dyuQh9Z (versão de novembro) e
+  https://claude.ai/artifact/AdveaSaMCjRNjBi3kyqGdk (versão corporativa, 28/12/2026)
 
 ## Pendências
 
-1. **Domínio próprio .com.br**. Sugestão: `onewaytec.com.br`. Alternativas: `oneway.com.br` (conferir antes),
-   `onewaysolucoes.com.br`, `onewayconsultoria.com.br`, `onewaysistemas.com.br`, `grupooneway.com.br`. Sem hífen.
-   Passos:
-   - registrar no registro.br;
-   - no Cloudflare, usar "Add a domain";
-   - trocar o DNS no registro.br pelos servidores do Cloudflare;
-   - no Worker `oneway-site`, ir em Settings › Domains & Routes › Custom domain.
-2. Com o domínio escolhido:
-   - pôr `<link rel="canonical">` e `og:url` no `index.html`;
-   - deixar a `og:image` com o endereço completo;
-   - criar `public/sitemap.xml` e citá-lo no `robots.txt`;
-   - fazer push na `main`.
-   **Não chutar o domínio**: esperar a confirmação do responsável.
-3. **Botão do WhatsApp** no Contato: está comentado no `index.html` (`https://wa.me/55DDDNUMERO?...`). Ligar quando o
-   responsável passar o número.
-4. Opcional: trocar o e-mail do Contato por um do domínio (ex.: `contato@onewaytec.com.br`).
+1. **Domínio `onewayconsultoria.com.br`** (escolhido e registrado em 28/12/2026). O site já traz `canonical`, `og:url`,
+   `og:image`, `robots.txt` e `sitemap.xml` com ele. Falta o responsável apontar o DNS para o Cloudflare e ligar o domínio ao
+   Worker `oneway-site`: passos no `README.md`.
+2. E-mail de contato: o responsável escolhe o endereço.
+3. Logo da Terceira Igreja Batista no Bethânia, CNPJ e equipe, se o responsável enviar.
+4. "10 anos" está em `index.html` (abertura, descrição e "A empresa"): atualizar a cada ano.

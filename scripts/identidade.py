@@ -6,8 +6,8 @@ Tira o fundo claro da arte (transparência) e recorta:
   public/img/oneway-simbolo.png   símbolo completo (esfera, pixels e circuitos)
   public/img/oneway-nome.png      "ONE WAY"
   public/img/oneway-logo.png      arte completa sem fundo
+  public/img/oneway-*.webp        versões leves das três, usadas nas páginas
   public/favicon.png, public/apple-touch-icon.png, public/icon-512.png   só a esfera
-  public/img/og-oneway.jpg        imagem de compartilhamento 1200x630
 """
 from pathlib import Path
 from PIL import Image
@@ -73,17 +73,16 @@ def main() -> None:
     logo.thumbnail((1200, 1200), Image.LANCZOS)
     logo.save(PUBLIC / "img/oneway-logo.png", optimize=True)
 
+    for nome_arq, img, largura in (("simbolo", simbolo, 320), ("nome", nome, 450), ("logo", logo, 1000)):
+        leve = img.copy()
+        leve.thumbnail((largura, largura), Image.LANCZOS)
+        leve.save(PUBLIC / f"img/oneway-{nome_arq}.webp", quality=88, method=6)
+
     quadrado(esfera, 64, folga=0.02).save(PUBLIC / "favicon.png", optimize=True)
     quadrado(esfera, 512, folga=0.06).save(PUBLIC / "icon-512.png", optimize=True)
     quadrado(esfera, 180, fundo=(255, 255, 255, 255), folga=0.12).convert("RGB").save(PUBLIC / "apple-touch-icon.png", optimize=True)
 
-    og = Image.new("RGB", (1200, 630), (255, 255, 255))
-    copia = arte.copy()
-    copia.thumbnail((1200, 630), Image.LANCZOS)
-    og.paste(copia, ((1200 - copia.width) // 2, (630 - copia.height) // 2))
-    og.save(PUBLIC / "img/og-oneway.jpg", quality=88)
-
-    for f in sorted((PUBLIC).rglob("*.png")) + [PUBLIC / "img/og-oneway.jpg"]:
+    for f in sorted((PUBLIC).rglob("*.png")):
         print(f.relative_to(RAIZ), Image.open(f).size, f.stat().st_size // 1024, "KB")
 
 
