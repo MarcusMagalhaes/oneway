@@ -39,6 +39,8 @@ Só HTML e CSS, **sem JavaScript e sem build**, tudo em `public/`. Refeito como 
 
 - `index.html` (início), `solucoes.html`, `sob-medida.html`, `seguranca.html` e `404.html`. Links relativos com `.html`, para
   abrir também direto do disco. Cabeçalho, rodapé e Contato são **repetidos nas quatro páginas**: mudar em todas.
+- Link para fora do site (produtos e WhatsApp) leva `target="_blank" rel="noopener"`, para abrir em nova guia. Links internos e
+  `mailto:` ficam na mesma guia.
 - `css/style.css`: campos laranja (abertura e Contato), branco, cinza e grafite. Quebras em 900 px, 760 px e 480 px. Menu do
   celular em `<details class="gaveta">`, sem script.
 - Desenho da abertura: SVG com as faixas da esfera da logo e os pixels, repetido no topo das páginas internas (`.curvas`).
